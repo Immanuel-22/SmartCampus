@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Issue Resources | Smart Campus</title>
+  <link rel="stylesheet" href="issue-resources.css">
+</head>
+<body>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>Smart Campus</h2>
+    <p class="subtitle">Circular Economy</p>
+
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="requests.html">Requests</a>
+      <a class="active" href="issue-resources.html">Issue Resources</a>
+      <a href="manage-returns.html">Manage Returns</a>
+    </nav>
+
+    <div class="sidebar-bottom">Store Administration</div>
+  </aside>
+
+  <main class="main">
+    <header>
+      <div>
+        <p class="eyebrow">STORE ADMINISTRATION</p>
+        <h1>Issue Resources</h1>
+        <p class="muted">Manage approved resource requests and handovers.</p>
+      </div>
+      <a href="index.html" class="back-btn">Dashboard</a>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <span>Approved Requests</span>
+        <h2 id="approvedCount">0</h2>
+      </div>
+      <div class="stat">
+        <span>Issued Today</span>
+        <h2 id="issuedCount">0</h2>
+      </div>
+      <div class="stat">
+        <span>Awaiting Issue</span>
+        <h2 id="awaitingCount">0</h2>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Approved Requests</h2>
+          <p class="muted">Select an approved request to issue its resource.</p>
+        </div>
+        <input id="searchInput" type="search" placeholder="Search requests...">
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>STUDENT</th>
+              <th>RESOURCE</th>
+              <th>DEPARTMENT</th>
+              <th>QUANTITY</th>
+              <th>COLLECTION DATE</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="approvedTable"></tbody>
+        </table>
+      </div>
+
+      <p id="emptyMessage" class="empty hidden">
+        No approved requests available.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Recently Issued Resources</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>STUDENT</th>
+              <th>RESOURCE</th>
+              <th>QUANTITY</th>
+              <th>ISSUED DATE</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="issuedTable"></tbody>
+        </table>
+      </div>
+      <p id="issuedEmpty" class="empty">No resources issued yet.</p>
+    </section>
+  </main>
+</div>
+
+<dialog id="issueDialog">
+  <form id="issueForm">
+    <h2>Issue Resource</h2>
+    <p id="requestDetails" class="muted"></p>
+
+    <label for="issueQuantity">Quantity to issue</label>
+    <input id="issueQuantity" type="number" min="1" required>
+
+    <label for="issueDate">Issue Date</label>
+    <input id="issueDate" type="date" required>
+
+    <label for="issueNote">Handover Notes</label>
+    <textarea id="issueNote" rows="3"></textarea>
+
+    <div class="dialog-actions">
+      <button type="button" class="cancel" id="cancelIssue">Cancel</button>
+      <button type="submit" class="confirm">Confirm Issue</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="issue-resources.js"></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Returns | Smart Campus</title>
+  <link rel="stylesheet" href="manage-returns.css">
+  <link rel="stylesheet" href="./manage-returns.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">♻</div>
+      <div>
+        <h2>Smart Campus</h2>
+        <span>Circular Economy</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu">
+
+      <p class="menu-label">MAIN MENU</p>
+
+      <a href="index.html" class="nav-link">
+        <span>⌂</span> Dashboard
+      </a>
+
+      <a href="inventory.html" class="nav-link">
+        <span>▦</span> Inventory
+      </a>
+
+      <a href="requests.html" class="nav-link">
+        <span>☷</span> Requests
+      </a>
+
+      <p class="menu-label">STORE MANAGEMENT</p>
+
+      <a href="issue-resources.html" class="nav-link">
+        <span>↓</span> Issue Resources
+      </a>
+
+      <a href="manage-returns.html" class="nav-link active">
+        <span>↩</span> Manage Returns
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="admin-avatar">SA</div>
+      <div>
+        <strong>Store Admin</strong>
+        <small>Inventory Manager</small>
+      </div>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Manage Returns</h1>
+        <p>Verify returned resources and update campus inventory.</p>
+      </div>
+
+      <a href="index.html" class="dashboard-link">
+        ← Dashboard
+      </a>
+    </header>
+
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon blue">📦</div>
+        <div>
+          <p>Currently Issued</p>
+          <h2 id="issuedCount">0</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">↩</div>
+        <div>
+          <p>Pending Returns</p>
+          <h2 id="pendingCount">0</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <div>
+          <p>Completed Returns</p>
+          <h2 id="completedCount">0</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon purple">⚠</div>
+        <div>
+          <p>Overdue Returns</p>
+          <h2 id="overdueCount">0</h2>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- RETURN MANAGEMENT -->
+    <section class="content-card">
+
+      <div class="section-heading">
+        <div>
+          <h2>Issued Resources</h2>
+          <p>Review borrowed items and process their returns.</p>
+        </div>
+      </div>
+
+
+      <!-- SEARCH AND FILTER -->
+      <div class="filter-section">
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search resource or borrower..."
+          >
+        </div>
+
+        <select id="statusFilter">
+          <option value="all">All Records</option>
+          <option value="issued">Awaiting Return</option>
+          <option value="returned">Returned</option>
+        </select>
+
+      </div>
+
+
+      <!-- TABLE -->
+      <div class="table-container">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Resource</th>
+              <th>Borrower</th>
+              <th>Issued Quantity</th>
+              <th>Returned Quantity</th>
+              <th>Issue Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="returnsTable">
+
+            <tr>
+              <td colspan="7" class="empty-message">
+                Loading return records...
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- RETURN MODAL -->
+<div class="modal-overlay hidden" id="returnModal">
+
+  <div class="modal">
+
+    <div class="modal-header">
+      <div>
+        <h2>Process Resource Return</h2>
+        <p>Verify the returned resource details.</p>
+      </div>
+
+      <button class="close-btn" id="closeModal">×</button>
+    </div>
+
+
+    <form id="returnForm">
+
+      <input type="hidden" id="transactionId">
+
+      <div class="resource-details" id="resourceDetails">
+        Resource details will appear here.
+      </div>
+
+      <div class="form-group">
+        <label>Quantity Being Returned *</label>
+        <input
+          type="number"
+          id="returnQuantity"
+          min="1"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Return Condition *</label>
+        <select id="returnCondition" required>
+          <option value="">Select condition</option>
+          <option value="Excellent">Excellent</option>
+          <option value="Good">Good</option>
+          <option value="Fair">Fair</option>
+          <option value="Damaged">Damaged</option>
+          <option value="Needs Repair">Needs Repair</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Return Notes</label>
+        <textarea
+          id="returnNote"
+          rows="3"
+          placeholder="Enter inspection notes..."
+        ></textarea>
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="secondary-btn"
+          id="cancelReturn"
+        >
+          Cancel
+        </button>
+
+        <button type="submit" class="primary-btn" id="confirmReturn">
+          Confirm Return
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="manage-returns.js"></script>
+
+</body>
+</html>

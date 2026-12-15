@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Circular Economy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="authScreen" class="auth-layout">
+    <section class="brand-panel">
+      <div class="brand">
+        <div class="brand-icon">♻</div>
+        <span>SMART CAMPUS</span>
+      </div>
+
+      <div class="brand-content">
+        <span class="eyebrow">SUSTAINABLE CAMPUS ECOSYSTEM</span>
+        <h1>Reuse resources.<br>Reduce waste.<br><span>Build a better campus.</span></h1>
+        <p>One centralized platform to share and manage reusable college resources.</p>
+      </div>
+
+      <div class="brand-footer">SMART CAMPUS CIRCULAR ECONOMY © 2026</div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-logo">♻ SMART CAMPUS</div>
+
+        <div class="auth-heading">
+          <span class="eyebrow">WELCOME TO YOUR CAMPUS</span>
+          <h2 id="formTitle">Welcome back</h2>
+          <p id="formSubtitle">Sign in to access your account.</p>
+        </div>
+
+        <div class="tabs">
+          <button id="loginTab" class="tab active" type="button">Login</button>
+          <button id="registerTab" class="tab" type="button">Register</button>
+        </div>
+
+        <form id="registerForm" class="hidden">
+          <label>Full name</label>
+          <input id="name" type="text" placeholder="Enter your full name" required>
+
+          <label>Department</label>
+          <select id="department" required>
+            <option value="">Select department</option>
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Artificial Intelligence & Data Science</option>
+            <option>Electronics and Communication</option>
+            <option>Mechanical Engineering</option>
+            <option>Electrical Engineering</option>
+            <option>Other</option>
+          </select>
+
+          <label>College email</label>
+          <input id="regEmail" type="email" placeholder="yourname@college.edu" required>
+
+          <label>Password</label>
+          <input id="regPassword" type="password" placeholder="Minimum 6 characters" minlength="6" required>
+
+          <button class="primary-btn" type="submit">Create account →</button>
+        </form>
+
+        <form id="loginForm">
+          <label>College email</label>
+          <input id="loginEmail" type="email" placeholder="Enter college email" required>
+
+          <label>Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter password" required>
+
+          <button id="forgotPassword" class="forgot" type="button">Forgot password?</button>
+
+          <button class="primary-btn" type="submit">Sign in →</button>
+        </form>
+
+        <p id="message" class="message" role="status"></p>
+        <p class="security-note">🔒 Secure authentication powered by Firebase</p>
+      </div>
+    </section>
+  </main>
+
+  <main id="dashboard" class="dashboard hidden">
+    <header class="topbar">
+      <div class="brand dark-brand">
+        <div class="brand-icon">♻</div>
+        <span>SMART CAMPUS</span>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Logout ↗</button>
+    </header>
+
+    <section class="welcome">
+      <span class="eyebrow">YOUR CAMPUS WORKSPACE</span>
+      <h1>Welcome, <span id="userName">User</span>!</h1>
+      <p>Your sustainable campus journey starts here.</p>
+    </section>
+
+    <section class="profile-card">
+      <div class="profile-avatar" id="avatar">U</div>
+      <div>
+        <h3 id="profileName">User</h3>
+        <p id="profileEmail"></p>
+        <span id="profileDepartment"></span>
+        <p class="role-label" id="profileRole"></p>
+      </div>
+    </section>
+
+    <section class="dashboard-grid" id="roleModules">
+      <!-- Role-specific modules appear here -->
+    </section>
+
+    <footer>SMART CAMPUS CIRCULAR ECONOMY · 2026</footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

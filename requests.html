@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Requests | Smart Campus</title>
+  <link rel="stylesheet" href="requests.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">SC</span>
+      <span>Smart Campus<small>Circular Economy</small></span>
+    </a>
+    <div class="top-actions">
+      <span id="signedInAs"></span>
+      <a href="index.html">Dashboard</a>
+      <button id="logoutBtn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="heading">
+      <div>
+        <p class="eyebrow">CAMPUS RESOURCE SHARING</p>
+        <h1 id="pageTitle">Resource Requests</h1>
+        <p id="pageDescription">Request resources and track your approvals.</p>
+      </div>
+      <span class="live-tag">● Live updates</span>
+    </section>
+
+    <div id="message" class="message"></div>
+
+    <section id="studentPanel" class="panel hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEW REQUEST</p>
+          <h2>Request a resource</h2>
+        </div>
+      </div>
+
+      <form id="requestForm">
+        <label class="full">
+          Select resource
+          <select id="resourceSelect" required>
+            <option value="">Loading resources...</option>
+          </select>
+          <small id="resourceHint">Select an available resource.</small>
+        </label>
+
+        <label>
+          Quantity
+          <input id="quantity" type="number" min="1" step="1" value="1" required>
+        </label>
+
+        <label>
+          Event name
+          <input id="eventName" type="text" maxlength="100"
+            placeholder="Example: College Tech Fest" required>
+        </label>
+
+        <label class="full">
+          Purpose
+          <textarea id="purpose" rows="3"
+            placeholder="Why do you need this resource?" required></textarea>
+        </label>
+
+        <label>
+          Collection date
+          <input id="collectionDate" type="date" required>
+        </label>
+
+        <label>
+          Expected return date
+          <input id="returnDate" type="date" required>
+        </label>
+
+        <div class="form-footer full">
+          <p>Submitting a request does not reserve the resource. Stock changes only when the store issues it.</p>
+          <button id="submitRequestBtn" type="submit">Submit request</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">REQUEST ACTIVITY</p>
+          <h2 id="listTitle">My requests</h2>
+        </div>
+        <span id="requestCount">0 requests</span>
+      </div>
+
+      <div class="filters">
+        <input id="searchInput" type="search"
+          placeholder="Search resource or event...">
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="issued">Issued</option>
+          <option value="returned">Returned</option>
+        </select>
+      </div>
+
+      <div id="requestsList">
+        <p class="empty">Loading requests...</p>
+      </div>
+    </section>
+
+    <footer>Reuse. Share. Reduce. Sustain.</footer>
+  </main>
+
+  <script type="module" src="requests.js"></script>
+</body>
+</html>

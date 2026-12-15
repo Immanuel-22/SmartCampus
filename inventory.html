@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Inventory | Smart Campus</title>
+  <link rel="stylesheet" href="inventory.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-icon">♻</span> SMART CAMPUS</a>
+    <div class="top-actions">
+      <span id="signedInAs" class="signed-in"></span>
+      <a class="back-link" href="index.html">← Dashboard</a>
+      <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-heading">
+      <p class="eyebrow">SUSTAINABLE CAMPUS ECOSYSTEM</p>
+      <h1>Resource <span>Inventory</span></h1>
+      <p>Discover, share and manage reusable campus resources.</p>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span>Total resource types</span><strong id="totalTypes">0</strong></article>
+      <article class="stat-card"><span>Total quantity</span><strong id="totalQuantity">0</strong></article>
+      <article class="stat-card"><span>Available quantity</span><strong id="availableQuantity">0</strong></article>
+    </section>
+
+    <section id="adminPanel" class="panel hidden">
+      <div class="panel-heading">
+        <div><p class="eyebrow">STORE MANAGEMENT</p><h2 id="formHeading">Add a resource</h2></div>
+        <span class="admin-tag">Administrator</span>
+      </div>
+      <form id="resourceForm" class="resource-form">
+        <input type="hidden" id="resourceId">
+        <label>Resource name<input id="resourceName" type="text" placeholder="e.g. Projector" required maxlength="80"></label>
+        <label>Category
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>Electronics</option><option>Furniture</option><option>Event Materials</option>
+            <option>Sports Equipment</option><option>Laboratory Equipment</option><option>Other</option>
+          </select>
+        </label>
+        <label>Owning department<input id="departmentName" type="text" placeholder="e.g. Computer Science" required maxlength="100"></label>
+        <label>Department ID<input id="departmentId" type="text" placeholder="e.g. cse" required maxlength="40"></label>
+        <label>Total quantity<input id="totalQty" type="number" min="1" step="1" required></label>
+        <label>Available quantity<input id="availableQty" type="number" min="0" step="1" required></label>
+        <label>Condition
+          <select id="condition" required><option>Good</option><option>Fair</option><option>Needs Repair</option></select>
+        </label>
+        <label>Storage location<input id="location" type="text" placeholder="e.g. College Store" required maxlength="100"></label>
+        <label class="full-width">Description<textarea id="description" rows="3" placeholder="Briefly describe the resource." maxlength="400"></textarea></label>
+        <div class="form-actions full-width">
+          <button id="saveBtn" class="primary-btn" type="submit">Add resource</button>
+          <button id="cancelEditBtn" class="secondary-btn hidden" type="button">Cancel edit</button>
+        </div>
+      </form>
+      <p id="formMessage" class="form-message" role="status"></p>
+    </section>
+
+    <section class="inventory-section">
+      <div class="inventory-heading">
+        <div><p class="eyebrow">CAMPUS CATALOGUE</p><h2>Available resources</h2></div>
+        <span id="resultCount" class="result-count">0 items</span>
+      </div>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Search resources...">
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+          <option>Electronics</option><option>Furniture</option><option>Event Materials</option>
+          <option>Sports Equipment</option><option>Laboratory Equipment</option><option>Other</option>
+        </select>
+      </div>
+      <p id="pageMessage" class="page-message" role="status">Loading inventory...</p>
+      <div id="resourceGrid" class="resource-grid"></div>
+    </section>
+    <footer>SMART CAMPUS CIRCULAR ECONOMY · REUSE. SHARE. REDUCE. SUSTAIN.</footer>
+  </main>
+
+  <script type="module" src="inventory.js"></script>
+</body>
+</html>
